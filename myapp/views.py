@@ -116,6 +116,28 @@ def profile(request,id):
         total_posts = BlogPost.objects.filter(user=id)
         return render(request,'profile.html',{'profile':user_profile,'total_posts':total_posts.count(),'all_posts':total_posts})
 
+
+@cache_control(no_cache=True,must_revalidate=True,no_store=True)
+@login_required(login_url='login_view')
+def profile_connections(request, id, relationship):
+    user_profile = get_object_or_404(Profile, user_id=id)
+    if relationship == 'followers':
+        related_users = user_profile.followers.all()
+    else:
+        related_users = user_profile.following.all()
+
+    connection_profiles = (
+        Profile.objects.filter(user__in=related_users)
+        .select_related('user')
+        .order_by('name')
+    )
+    return render(request, 'profile_connections.html', {
+        'profile': user_profile,
+        'connection_profiles': connection_profiles,
+        'connection_type': relationship,
+    })
+
+
 @cache_control(no_cache=True,must_revalidate=True,no_store=True)
 @login_required(login_url='login_view')
 def like_view(request,id):

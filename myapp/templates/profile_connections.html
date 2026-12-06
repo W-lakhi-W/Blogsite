@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ profile.name }} · {{ connection_type|title }} · BlogSpace{% endblock %}
+{% block base %}
+<section class="container page-container page-section">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <p class="eyebrow mb-2">Community</p>
+      <h1 class="page-heading mb-1">{{ profile.name }}’s {{ connection_type|title }}</h1>
+      <p class="page-subtitle mb-0">{{ connection_profiles|length }} people</p>
+    </div>
+    <a class="btn btn-quiet" href="{% url 'profile' profile.user.id %}">
+      <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Back to profile
+    </a>
+  </div>
+
+  {% if connection_profiles %}
+  <div class="row g-3">
+    {% for connection in connection_profiles %}
+    <div class="col-md-6 col-lg-4">
+      <article class="surface-card p-3 d-flex flex-wrap justify-content-between align-items-center gap-3 h-100">
+        <a class="d-flex align-items-center gap-3 text-dark" href="{% url 'profile' connection.user.id %}">
+          {% if connection.profile_pic and connection.profile_pic.name != 'user.png' %}
+          <img class="connection-avatar" src="{{ connection.profile_pic.url }}" alt="">
+          {% else %}
+          <img class="connection-avatar" src="{% static 'user.png' %}" alt="">
+          {% endif %}
+          <span class="fw-bold">{{ connection.name }}</span>
+        </a>
+        {% include 'follow_form.html' with follow_profile=connection action_class='align-items-center ms-auto' button_class='btn-sm px-2 py-1' %}
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
+    <h2 class="h5 fw-bold">
+      {% if connection_type == 'followers' %}
+      No followers yet
+      {% else %}
+      Not following anyone yet
+      {% endif %}
+    </h2>
+    <p class="page-subtitle mb-0">People in this list will appear here.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -186,10 +186,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-follow-form]').forEach((form) => {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const button = form.querySelector('[data-follow-button]');
-      const count = document.querySelector('#followers-count');
       const error = form.querySelector('[data-follow-error]');
-      button.disabled = true;
+      const relatedForms = document.querySelectorAll(`[data-follow-user="${form.dataset.followUser}"]`);
+      const followerCounts = document.querySelectorAll(`[data-followers-count="${form.dataset.followUser}"]`);
+      relatedForms.forEach((relatedForm) => {
+        const relatedButton = relatedForm.querySelector('[data-follow-button]');
+        if (relatedButton) relatedButton.disabled = true;
+      });
       error.textContent = '';
 
       try {
@@ -201,19 +204,28 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!response.ok) throw new Error('Unable to update this follow.');
         const result = await response.json();
         const isFollowing = result.following;
-        if (count) count.textContent = result.followers_count;
-        button.setAttribute('aria-pressed', String(isFollowing));
-        button.classList.toggle('btn-primary', !isFollowing);
-        button.classList.toggle('btn-quiet', isFollowing);
-        button.innerHTML = isFollowing
-          ? '<i class="bi bi-person-check me-2" aria-hidden="true"></i>Following'
-          : '<i class="bi bi-person-plus me-2" aria-hidden="true"></i>Follow';
+        followerCounts.forEach((count) => {
+          count.textContent = result.followers_count;
+        });
+        relatedForms.forEach((relatedForm) => {
+          const button = relatedForm.querySelector('[data-follow-button]');
+          if (!button) return;
+          button.setAttribute('aria-pressed', String(isFollowing));
+          button.classList.toggle('btn-primary', !isFollowing);
+          button.classList.toggle('btn-quiet', isFollowing);
+          button.innerHTML = isFollowing
+            ? '<i class="bi bi-person-check me-2" aria-hidden="true"></i>Following'
+            : '<i class="bi bi-person-plus me-2" aria-hidden="true"></i>Follow';
+        });
         showNotification(result.message);
       } catch (requestError) {
         error.textContent = 'Could not update your follow. Please try again.';
         showNotification(error.textContent, 'error');
       } finally {
-        button.disabled = false;
+        relatedForms.forEach((relatedForm) => {
+          const relatedButton = relatedForm.querySelector('[data-follow-button]');
+          if (relatedButton) relatedButton.disabled = false;
+        });
       }
     });
   });

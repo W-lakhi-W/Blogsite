@@ -23,11 +23,14 @@
           <img class="post-cover" src="{{ x.image.url }}" alt="{{ x.blog_heading }}">
         </a>
         <div class="card-body d-flex flex-column">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <a class="author-link" href="{% url 'profile' x.user.id %}">
-              <i class="bi bi-person-circle" aria-hidden="true"></i>{{ x.profile.name }}
-            </a>
-            <span class="post-meta">{{ x.uploaded_on|date:"M j, Y" }}</span>
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+            <div class="discover-author-meta">
+              <a class="author-link" href="{% url 'profile' x.user.id %}">
+                <i class="bi bi-person-circle" aria-hidden="true"></i>{{ x.profile.name }}
+              </a>
+              <span class="post-meta d-block mt-1">{{ x.uploaded_on|date:"M j, Y" }}</span>
+            </div>
+            {% include 'follow_form.html' with follow_profile=x.profile action_class='align-items-center flex-shrink-0' button_class='btn-sm px-2 py-1' %}
           </div>
           <h2 class="card-title h5 mb-2">
             <a class="text-decoration-none" href="{% url 'show_blog' x.blog_id %}">{{ x.blog_heading|truncatechars:65 }}</a>

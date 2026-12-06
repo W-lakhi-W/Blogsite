@@ -35,8 +35,18 @@
     </div>
     <div class="row g-3 mt-3">
       <div class="col-4"><div class="stat-card"><span class="stat-value">{{ total_posts }}</span><span class="stat-label">Stories</span></div></div>
-      <div class="col-4"><div class="stat-card"><span class="stat-value" id="followers-count">{{ profile.followers.count }}</span><span class="stat-label">Followers</span></div></div>
-      <div class="col-4"><div class="stat-card"><span class="stat-value" id="following-count">{{ profile.following.count }}</span><span class="stat-label">Following</span></div></div>
+      <div class="col-4">
+        <a class="stat-card stat-card-link" href="{% url 'profile_followers' profile.user.id %}">
+          <span class="stat-value" data-followers-count="{{ profile.user.id }}">{{ profile.followers.count }}</span>
+          <span class="stat-label">Followers</span>
+        </a>
+      </div>
+      <div class="col-4">
+        <a class="stat-card stat-card-link" href="{% url 'profile_following' profile.user.id %}">
+          <span class="stat-value">{{ profile.following.count }}</span>
+          <span class="stat-label">Following</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -53,11 +63,18 @@
   <div class="row g-3">
     {% for x in all_posts %}
     <div class="col-6 col-md-4 col-lg-3">
-      <a class="profile-grid-link d-block" href="{% url 'show_blog' x.blog_id %}" aria-label="Read {{ x.blog_heading }}">
-        <img src="{{ x.image.url }}" class="profile-grid-image" alt="{{ x.blog_heading }}">
-        <span class="d-block mt-2 fw-bold text-dark small">{{ x.blog_heading|truncatechars:38 }}</span>
-      </a>
-      {% include 'post_actions.html' with post=x %}
+      <article class="card post-card profile-story-card h-100">
+        <a class="profile-story-cover-link" href="{% url 'show_blog' x.blog_id %}" aria-label="Read {{ x.blog_heading }}">
+          <img src="{{ x.image.url }}" class="profile-story-image" alt="{{ x.blog_heading }}">
+        </a>
+        <div class="card-body d-flex flex-column">
+          <h3 class="card-title h5 mb-2">
+            <a class="text-decoration-none" href="{% url 'show_blog' x.blog_id %}">{{ x.blog_heading|truncatechars:52 }}</a>
+          </h3>
+          <span class="post-meta">{{ x.uploaded_on|date:"M j, Y" }}</span>
+          {% include 'post_actions.html' with post=x %}
+        </div>
+      </article>
     </div>
     {% endfor %}
   </div>

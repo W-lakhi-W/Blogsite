@@ -205,6 +205,78 @@ class ActionNotificationTests(TestCase):
         )
         self.assertFalse(unfollow_response.json()['following'])
 
+    def test_discover_cards_offer_follow_for_other_authors_only(self):
+        followed_user = get_user_model().objects.create_user(
+            email='discover-author@example.com',
+            password='SecurePass123!',
+            username='discoverauthor',
+        )
+        followed_profile = Profile.objects.create(
+            user=followed_user,
+            name='discoverauthor',
+        )
+        BlogPost.objects.create(
+            user=self.user,
+            profile=self.profile,
+            image='posts/own-discover-story.png',
+            blog_heading='A story by the current reader',
+            blog_content='The current reader should not have a follow button.',
+        )
+        BlogPost.objects.create(
+            user=followed_user,
+            profile=followed_profile,
+            image='posts/other-discover-story.png',
+            blog_heading='A story by another reader',
+            blog_content='Another reader should have a follow button.',
+        )
+        self.client.force_login(self.user)
+
+        response = self.client.get(reverse('home_view'))
+
+        self.assertContains(response, 'data-follow-form', count=1)
+        self.assertContains(
+            response,
+            f'data-follow-user="{followed_user.pk}"',
+        )
+        self.assertContains(response, 'Follow')
+
+    def test_profile_counts_open_followers_and_following_lists(self):
+        related_user = get_user_model().objects.create_user(
+            email='connection@example.com',
+            password='SecurePass123!',
+            username='connectionuser',
+        )
+        related_profile = Profile.objects.create(
+            user=related_user,
+            name='connectionuser',
+        )
+        self.profile.followers.add(related_user)
+        self.profile.following.add(related_user)
+        related_profile.followers.add(self.user)
+        related_profile.following.add(self.user)
+        self.client.force_login(self.user)
+
+        profile_response = self.client.get(
+            reverse('profile', args=[self.user.pk])
+        )
+        self.assertContains(
+            profile_response,
+            reverse('profile_followers', args=[self.user.pk]),
+        )
+        self.assertContains(
+            profile_response,
+            reverse('profile_following', args=[self.user.pk]),
+        )
+
+        followers_response = self.client.get(
+            reverse('profile_followers', args=[self.user.pk])
+        )
+        following_response = self.client.get(
+            reverse('profile_following', args=[self.user.pk])
+        )
+        self.assertContains(followers_response, 'connectionuser')
+        self.assertContains(following_response, 'connectionuser')
+
     def test_publishing_story_shows_notification(self):
         self.client.force_login(self.user)
 

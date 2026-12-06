@@ -1,38 +1,34 @@
 # BlogSite
 
-BlogSite is a Django-based blogging application where users can register, publish posts, browse blogs, follow other users, like posts, update their profile photo, and reset their passwords.
+BlogSite is a Django blogging community for publishing stories, discovering writers, and following other readers.
 
-**Live demo:** [https://blogsite-by-lakhi.onrender.com/](https://blogsite-by-lakhi.onrender.com/)
+**Live site:** [blogsite-by-lakhi.onrender.com](https://blogsite-by-lakhi.onrender.com/)
 
 ![BlogSite screenshot](./screenshots/blogs.png)
 
 ## Features
 
-- Email and password-based registration and login
-- Custom Django user and profile models
-- Create blog posts with a title, image, and content
-- Browse all posts from the home page
-- View individual blog posts
-- Search posts by blog title
-- Like or unlike posts with live like counts
-- Follow and unfollow other users
-- View profile pages and uploaded posts
-- Change profile photo
-- Password reset by email
-- Responsive Bootstrap 5 interface
-- Django admin panel
+- Account registration, login, logout, and password reset
+- Create, edit, and delete your own stories
+- Discover and search stories
+- Like and unlike stories
+- Follow and unfollow writers
+- View followers and following lists
+- Profiles with circular avatars and inline photo uploads
+- Notifications for account and story interactions
+- Responsive Django-template interface using Bootstrap 5
+- Django admin
 
-## Tech Stack
+## Tech stack
 
 - Python 3.10
-- Django 3.2
+- Django 3.2.16
 - SQLite
+- Gunicorn and WhiteNoise
 - Pillow
-- Gunicorn
-- WhiteNoise
-- HTML, CSS, JavaScript, Bootstrap 5
+- Django templates, HTML, CSS, JavaScript, and Bootstrap 5
 
-## Project Structure
+## Project layout
 
 ```text
 Blogsite/
@@ -43,127 +39,105 @@ Blogsite/
 ├── .env.example
 ├── screenshots/
 ├── myapp/
-│   ├── models.py
-│   ├── views.py
+│   ├── migrations/
+│   ├── static/
 │   ├── templates/
-│   └── static/
+│   ├── models.py
+│   ├── tests.py
+│   └── views.py
 └── mysite/
     ├── settings.py
     ├── urls.py
-    ├── asgi.py
     └── wsgi.py
 ```
 
-## Local Setup
+## Run locally
 
-### Prerequisites
+Requirements: Python 3.10 and `pip`.
 
-- Python 3.10 or newer
-- `pip`
-- A virtual environment tool such as `venv`
+1. Clone the repository and enter the project directory:
 
-### 1. Clone the repository
+   ```bash
+   git clone https://github.com/W-lakhi-W/Blogsite.git
+   cd Blogsite
+   ```
 
-```bash
-git clone https://github.com/W-lakhi-W/Blogsite.git
-cd Blogsite
-```
+2. Create and activate a virtual environment:
 
-### 2. Create and activate a virtual environment
+   **Windows (PowerShell)**
 
-**Windows**
+   ```powershell
+   py -3.10 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
+   **macOS/Linux**
 
-**macOS/Linux**
+   ```bash
+   python3.10 -m venv .venv
+   source .venv/bin/activate
+   ```
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
+3. Install dependencies, apply migrations, and start Django:
 
-### 3. Install dependencies
+   ```bash
+   python -m pip install -r requirements.txt
+   python manage.py migrate
+   python manage.py runserver
+   ```
 
-```bash
-pip install -r requirements.txt
-```
+   Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). To create an admin account, run `python manage.py createsuperuser` and visit `/admin/`.
 
-### 4. Apply database migrations
+Email-based password reset requires valid `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` environment variables. `.env.example` contains placeholders only; Django reads these settings from the process environment and does not load a `.env` file automatically.
 
-```bash
-python manage.py migrate
-```
-
-### 5. Create an administrator account
-
-```bash
-python manage.py createsuperuser
-```
-
-### 6. Start the development server
-
-```bash
-python manage.py runserver
-```
-
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a browser.
-
-The Django admin is available at [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/).
-
-## Available Routes
+## Main routes
 
 | Route | Purpose |
 |---|---|
 | `/` | Public landing page |
-| `/register/` | User registration |
-| `/login` | User login |
-| `/logout` | Logout |
-| `/home/` | Blog feed |
-| `/profile/<id>` | User profile |
-| `/upload_blog` | Create a blog post |
-| `/search?search=<term>` | Search blog posts |
-| `/show/<id>` | View a post |
-| `/like/<id>` | Like or unlike a post |
-| `/follow/<id>` | Follow or unfollow a user |
-| `/change_photo` | Change profile photo |
+| `/register/`, `/login`, `/logout` | Account access |
+| `/home/` | Story feed and discovery |
+| `/profile/<id>` | Profile and published stories |
+| `/profile/<id>/followers/` | Followers list |
+| `/profile/<id>/following/` | Following list |
+| `/upload_blog` | Create a story |
+| `/blog/<id>/edit/`, `/blog/<id>/delete/` | Edit or delete your story |
+| `/show/<id>` | View a story |
+| `/search?search=<term>` | Search stories |
+| `/like/<id>`, `/follow/<id>` | Like or follow actions |
+| `/change_photo` | Update profile photo |
 | `/reset_password` | Request a password reset |
 
-## Data Models
+## Deploy on Render
 
-- **User:** Custom Django user model that authenticates with email and retains a username.
-- **Profile:** Linked to a user; includes name, profile picture, followers, and following relationships.
-- **BlogPost:** Linked to a user and profile; contains an image, title, content, upload date, and likes.
+The Render web service is linked to the `main` branch. Its current commands are:
 
-## Static and Media Files
+**Build**
 
-- Static assets are collected by Django into `staticfiles/`.
-- Uploaded blog images are stored under `media/posts/`.
-- Uploaded profile photos are stored under `media/profile_photos/`.
-- WhiteNoise is configured to serve static assets in production.
-
-## Deployment
-
-The project includes a `Procfile` for a Gunicorn web process:
-
-```text
-web: gunicorn mysite.wsgi --log-file -
+```bash
+pip install -r requirements.txt && python manage.py collectstatic --noinput
 ```
 
-Before deploying to a production service:
+**Start**
 
-1. Set a secure `SECRET_KEY` through environment variables.
-2. Set `DEBUG=False`.
-3. Restrict `ALLOWED_HOSTS` to trusted domains.
-4. Configure an environment-based database for persistent data.
-5. Configure persistent storage for media uploads.
-6. Collect static files with `python manage.py collectstatic --noinput`.
+```bash
+python manage.py migrate --noinput && gunicorn mysite.wsgi --log-file -
+```
 
-## Running Tests
+Set these environment variables in the Render service:
+
+- `DJANGO_SECRET_KEY`: a long, unique secret. Generate one with `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"` and keep it out of Git.
+- `DJANGO_DEBUG`: `False`
+- `DJANGO_ALLOWED_HOSTS`: the service hostname, for example `blogsite-by-lakhi.onrender.com`
+- `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD`: only if password-reset email is enabled
+
+**Storage warning:** The current deployment uses SQLite and local media storage on Render's temporary filesystem. Database contents and uploaded images can be lost when the service restarts or redeploys. Use a persistent database and durable media storage before relying on this deployment for production data.
+
+## Tests and checks
+
+Run the test suite and Django system check:
 
 ```bash
 python manage.py test
+python manage.py check
 ```
-

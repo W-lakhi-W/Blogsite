@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Edit {{ blog.blog_heading }} · BlogSpace{% endblock %}
+{% block base %}
+<section class="container page-container">
+  <div class="form-panel">
+    <p class="eyebrow mb-2">Make an update</p>
+    <h1 class="page-heading mb-2">Edit your story</h1>
+    <p class="page-subtitle mb-4">Update the title, cover, or story text.</p>
+    <form method="post" enctype="multipart/form-data" action="{% url 'edit_blog' blog.blog_id %}">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="text-danger small mb-3" role="alert">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="mb-4">
+        <label class="form-label" for="{{ form.blog_heading.id_for_label }}">{{ form.blog_heading.label }}</label>
+        {{ form.blog_heading }}
+        {% for error in form.blog_heading.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+        <input type="file" name="{{ form.image.name }}" id="{{ form.image.id_for_label }}" class="form-control" accept="image/*" data-image-preview="#edit-blog-preview">
+        <div class="form-hint mt-2">Choose a new image to replace the current cover, or leave this empty to keep it.</div>
+        {% for error in form.image.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+        <img class="file-preview is-visible" id="edit-blog-preview" src="{{ blog.image.url }}" alt="Current cover for {{ blog.blog_heading }}">
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="{{ form.blog_content.id_for_label }}">{{ form.blog_content.label }}</label>
+        {{ form.blog_content }}
+        <div class="form-hint mt-2">Write at least 500 characters, up to 2,000.</div>
+        {% for error in form.blog_content.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary px-4 py-2"><i class="bi bi-check2 me-2" aria-hidden="true"></i>Save changes</button>
+        <a class="btn btn-quiet px-4 py-2" href="{% url 'show_blog' blog.blog_id %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

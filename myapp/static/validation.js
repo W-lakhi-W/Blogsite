@@ -3,7 +3,7 @@ const password = document.getElementById('password')
 const form = document.getElementById('form')
 const errorElement = document.getElementById('error1')
 const errorElement2 = document.getElementById('error2')
-var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+var mailformat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 form.addEventListener('submit',(e)=>{
     let message1 = []

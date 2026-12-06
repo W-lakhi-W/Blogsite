@@ -1,0 +1,11 @@
+{% if request.user.id != follow_profile.user_id %}
+<form method="post" action="{% url 'follow' follow_profile.user_id %}" class="follow-form d-flex gap-2 {{ action_class }}" data-follow-form>
+  {% csrf_token %}
+  {% if request.user in follow_profile.followers.all %}
+  <button type="submit" class="btn btn-quiet px-4" data-follow-button aria-pressed="true"><i class="bi bi-person-check me-2" aria-hidden="true"></i>Following</button>
+  {% else %}
+  <button type="submit" class="btn btn-primary px-4" data-follow-button aria-pressed="false"><i class="bi bi-person-plus me-2" aria-hidden="true"></i>Follow</button>
+  {% endif %}
+  <span class="visually-hidden" data-follow-error role="status"></span>
+</form>
+{% endif %}

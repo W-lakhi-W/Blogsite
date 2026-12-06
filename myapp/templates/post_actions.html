@@ -1,0 +1,13 @@
+{% if request.user.id == post.user_id %}
+<div class="d-flex flex-wrap gap-2 {% if action_class %}{{ action_class }}{% else %}mt-3{% endif %}">
+  <a class="btn btn-quiet btn-sm" href="{% url 'edit_blog' post.blog_id %}">
+    <i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit
+  </a>
+  <form method="post" action="{% url 'delete_blog' post.blog_id %}" data-confirm="Delete this story? This action cannot be undone.">
+    {% csrf_token %}
+    <button class="btn btn-outline-danger btn-sm" type="submit">
+      <i class="bi bi-trash me-1" aria-hidden="true"></i>Delete
+    </button>
+  </form>
+</div>
+{% endif %}

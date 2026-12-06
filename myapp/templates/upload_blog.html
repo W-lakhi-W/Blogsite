@@ -1,27 +1,37 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block title %}Write a story · BlogSpace{% endblock %}
 {% block base %}
-<div class="col-md-8 ml-auto mr-auto">
-    <h1 class="col-4 ml-auto mr-auto">WRITE BLOG</h1>
-<form method="post" enctype="multipart/form-data" id="upload-form">
-    {% csrf_token %}
-    <div class="form-row">
-      <div class="form-group col-12">
-        <label for="inputEmail4"><b>Blog Heading</b></label>
-        <input type="text" class="form-control" name="blog_heading" id="blogheading" placeholder="blog heading">
-        <span class="text-danger" id="heading_error"></span>
+<section class="container page-container">
+  <div class="form-panel">
+    <p class="eyebrow mb-2">Your voice matters</p>
+    <h1 class="page-heading mb-2">Write a story</h1>
+    <p class="page-subtitle mb-4">Give your idea a title, an image, and room to breathe.</p>
+    <form method="post" enctype="multipart/form-data" id="upload-form">
+      {% csrf_token %}
+      <div class="mb-4">
+        <label class="form-label" for="blogheading">Story title</label>
+        <input type="text" class="form-control" name="blog_heading" id="blogheading" placeholder="A title that draws readers in" minlength="10" maxlength="150" required>
+        <span class="text-danger small" id="heading_error" aria-live="polite"></span>
       </div>
-    </div>
-    <div class="form-group">
-    <label for="inputAddress"><b>Blog Image</b></label>
-    <input type="file" name="blog_pic"  id="blogpic"><span class="text-danger" id="pic_error"></span>
-    </div>
-    <div class="form-group">
-      <label for="inputAddress2"><b>Blog</b></label>
-      <span class="text-danger" id="blog_error"></span>
-      <textarea type="text" name="blog_content"  class="form-control" id="blog" placeholder="Write your blog here..." rows='11' cols='10'></textarea>
-    </div>
-    <button type='submit' class="btn btn-primary">Upload</button>
-  </form>
-</div>
-
+      <div class="mb-4">
+        <label class="form-label" for="blogpic">Cover image</label>
+        <input type="file" class="form-control" name="blog_pic" id="blogpic" accept="image/*" data-image-preview="#blog-preview" required>
+        <div class="form-hint mt-2">Choose a .jpg, .png, or .gif image.</div>
+        <span class="text-danger small" id="pic_error" aria-live="polite"></span>
+        <img class="file-preview" id="blog-preview" alt="Selected cover preview">
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="blog">Your story</label>
+        <textarea name="blog_content" class="form-control" id="blog" placeholder="Start writing here..." rows="10" minlength="500" maxlength="2000" required></textarea>
+        <div class="form-hint mt-2">Write at least 500 characters, up to 2,000.</div>
+        <span class="text-danger small" id="blog_error" aria-live="polite"></span>
+      </div>
+      <button type="submit" class="btn btn-primary px-4 py-2"><i class="bi bi-send me-2"></i>Publish story</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block script %}
+<script src="{% static 'blogvalidations.js' %}"></script>
 {% endblock %}

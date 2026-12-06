@@ -1,44 +1,64 @@
 {% extends 'base.html' %}
 {% load static %}
+{% block title %}Create your account · BlogSpace{% endblock %}
 {% block base %}
-    <div class="container">
-        <div class="container">
-            <h1 class="text-center mt-3">Registeration Page</h1>
-        </div><br>
-        <div class="container">
-            <div class="row">
-                <div class="col">
-                    <form method="post" id='register-form'>
-                        {% csrf_token %}
-                        <div class="form-group">
-                            {% for forloop in messages %}
-                                <span class="text-danger">{{forloop}}</span>
-                            {% endfor %}
-                        <input type="text" class="form-control" id="first_name" name="first_name" placeholder="First Name">
-                        <span id='first_name_error' class="text-danger"></span><br>
-                        <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Last Name">
-                        <span id='last_name_error'class="text-danger"></span><br>
-                        <input type="text" class="form-control" id="username" name="username" placeholder="Username">
-                        <span id='username_error'class="text-danger"></span><br>
-                        <input type="email" class="form-control" id="email" name="email" placeholder="Email">
-                        <span id='email_error'class="text-danger"></span><br>
-                        <input type="password" class="form-control" id="password1" name="password1" placeholder="Enter your Password">
-                        <span id='password1_error'class="text-danger"></span><br>
-                        <input type="password" class="form-control" id="password2" name="password2" placeholder="Confirm your Password">
-                        <span id='password2_error'class="text-danger"></span><br>
-                        <div class="row">
-                            <button type='reset' class="btn btn-danger ml-3">Reset</button>
-                            <input type="submit" class="btn btn-primary ml-3">
-                            <a href="{% url 'login_view' %}" class="my-auto ml-2">Login your account?</a>
-                        </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
+<section class="container page-container auth-layout d-flex align-items-center">
+  <div class="auth-card row g-0 w-100">
+    <aside class="col-lg-5 auth-aside">
+      <div class="auth-aside-copy">
+        <span class="brand-mark"><i class="bi bi-journal-richtext"></i></span>
+        <p class="eyebrow mt-4 mb-2">A space for every voice</p>
+        <h2>Your stories deserve to be read.</h2>
+        <p>Join a thoughtful community of writers and readers. Follow people you love and share what inspires you.</p>
+      </div>
+      <span class="auth-aside-note">Create your free account and start exploring.</span>
+    </aside>
+    <div class="col-lg-7 auth-form">
+      <!-- <p class="eyebrow mb-2">Get started</p> -->
+      <h1 class="h2 fw-bold mb-2">Create your account</h1>
+      <p class="page-subtitle mb-4">A few details and you’re ready to go.</p>
+      <form method="post" id="register-form" novalidate>
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label" for="first_name">First name</label>
+            <input type="text" class="form-control" id="first_name" name="first_name" autocomplete="given-name" required>
+            <span id="first_name_error" class="text-danger small" aria-live="polite"></span>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="last_name">Last name</label>
+            <input type="text" class="form-control" id="last_name" name="last_name" autocomplete="family-name" required>
+            <span id="last_name_error" class="text-danger small" aria-live="polite"></span>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="username">Username</label>
+            <input type="text" class="form-control" id="username" name="username" autocomplete="username" minlength="6" required>
+            <span id="username_error" class="text-danger small" aria-live="polite"></span>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="email">Email address</label>
+            <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+            <span id="email_error" class="text-danger small" aria-live="polite"></span>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="password1">Password</label>
+            <input type="password" class="form-control" id="password1" name="password1" autocomplete="new-password" minlength="6" required>
+            <span id="password1_error" class="text-danger small" aria-live="polite"></span>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="password2">Confirm password</label>
+            <input type="password" class="form-control" id="password2" name="password2" autocomplete="new-password" minlength="6" required>
+            <span id="password2_error" class="text-danger small" aria-live="polite"></span>
+          </div>
         </div>
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+          <button type="submit" class="btn btn-primary flex-grow-1 py-2">Create account <i class="bi bi-arrow-right ms-1"></i></button>
+          <!-- <button type="reset" class="btn btn-quiet px-4">Clear</button> -->
+        </div>
+      </form>
+      <p class="text-center small text-secondary mt-4 mb-0">Already have an account? <a class="fw-bold" href="{% url 'login_view' %}">Sign in</a></p>
     </div>
+  </div>
+</section>
 {% endblock %}
-{% block script %}
-<script src="{% static 'registervalidations.js' %}"></script>
-{% endblock %}
-  
+{% block script %}<script src="{% static 'registervalidations.js' %}"></script>{% endblock %}

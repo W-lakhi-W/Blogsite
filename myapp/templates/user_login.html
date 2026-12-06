@@ -1,38 +1,40 @@
-
 {% extends 'base.html' %}
 {% load static %}
+{% block title %}Welcome back · BlogSpace{% endblock %}
 {% block base %}
-    <div class="container">
-        <div class="col text-center mt-3 mb-3">
-            <h1>Login Your Account</h1>
+<section class="container page-container auth-layout d-flex align-items-center">
+  <div class="auth-card row g-0 w-100">
+    <aside class="col-lg-5 auth-aside">
+      <div class="auth-aside-copy">
+        <span class="brand-mark"><i class="bi bi-journal-richtext"></i></span>
+        <p class="eyebrow mt-4 mb-2">Stories bring us together</p>
+        <h2>Welcome back to your corner of the internet.</h2>
+        <p>Pick up where you left off. Find inspiration, share a thought, or catch up with the community.</p>
+      </div>
+      <span class="auth-aside-note">Your next great read is just around the corner.</span>
+    </aside>
+    <div class="col-lg-7 auth-form">
+      <!-- <p class="eyebrow mb-2">Sign in</p> -->
+      <h1 class="h2 fw-bold mb-2">Welcome back</h1>
+      <p class="page-subtitle mb-4">Enter your details to continue.</p>
+      <form method="post" id="form">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label" for="email">Email address</label>
+          <input type="email" class="form-control" name="email" placeholder="you@example.com" id="email" autocomplete="email" required>
+          <span id="error1" class="text-danger small" aria-live="polite"></span>
         </div>
-        <div class="row ">
-            <div class="offset-3 col-6">
-            <form method="post" novalidate="True" id='form'>
-              {% csrf_token %}
-                <div class="form-group">
-                    {% for forloop in messages %}
-                    <span class="text-danger">{{forloop}}</span>
-                    {% endfor %}
-                    
-                    <input type="email" class="form-control" name="email" placeholder="Enter your email" id="email">
-                    <span id="error1" class="text-danger"></span>
-                    <br>
-                    <input type="password" class="form-control" name="password" placeholder="Enter your password" id="password">
-                    <span id="error2" class="text-danger"></span>
-                    <br>
-                    <div class="d-block text-center">
-                        <button type="submit" class="btn btn-primary" href="{% url 'login_view' %}">Login</button>
-                        <p>Dont have account?<a href="{% url 'sign_up' %}"> Register Your account</a></p>
-                        <a href="{% url 'reset_password' %}">forgot password?</a> 
-                    </div>
-                </div>
-            </form>
-            </div>
+        <div class="mb-2">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" class="form-control" name="password" placeholder="Your password" id="password" autocomplete="current-password" required>
+          <span id="error2" class="text-danger small" aria-live="polite"></span>
         </div>
+        <div class="text-end mb-4"><a class="small fw-bold" href="{% url 'reset_password' %}">Forgot password?</a></div>
+        <button type="submit" class="btn btn-primary w-100 py-2">Sign in <i class="bi bi-arrow-right ms-1"></i></button>
+      </form>
+      <p class="text-center small text-secondary mt-4 mb-0">New to BlogSpace? <a class="fw-bold" href="{% url 'sign_up' %}">Create an account</a></p>
     </div>
+  </div>
+</section>
 {% endblock %}
-
-{% block script %}
-<script src="{% static 'validation.js' %}"></script>
-{% endblock %}
+{% block script %}<script src="{% static 'validation.js' %}"></script>{% endblock %}

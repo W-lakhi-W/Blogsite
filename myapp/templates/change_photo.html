@@ -1,11 +1,25 @@
 {% extends 'base.html' %}
 {% load static %}
+{% block title %}Update profile photo · BlogSpace{% endblock %}
 {% block base %}
-<form method="post" enctype="multipart/form-data" action="{% url 'change_photo' %}" id="change-photo">
-    {% csrf_token %}
-    <input type="file" name="photo_user" id="change-pic"><span id="upload-error" class="text-danger"></span>
-    <button type="submit">Upload</button>
-</form>
+<section class="container page-container">
+  <div class="form-panel">
+    <p class="eyebrow mb-2">Make it yours</p>
+    <h1 class="page-heading mb-2">Update your photo</h1>
+    <p class="page-subtitle mb-4">Choose an image that helps people recognize you.</p>
+    <form method="post" enctype="multipart/form-data" action="{% url 'change_photo' %}" id="change-photo">
+      {% csrf_token %}
+      <label class="form-label" for="change-pic">Profile image</label>
+      <input class="form-control" type="file" name="photo_user" id="change-pic" accept="image/*" data-image-preview="#photo-preview" required>
+      <span id="upload-error" class="text-danger small" aria-live="polite"></span>
+      <img class="file-preview" id="photo-preview" alt="Selected profile photo preview">
+      <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-primary px-4" type="submit"><i class="bi bi-upload me-2"></i>Save photo</button>
+        <a class="btn btn-quiet px-4" href="{% url 'profile' request.user.id %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
 {% endblock %}
 {% block script %}
 <script src="{% static 'photovalidations.js' %}"></script>

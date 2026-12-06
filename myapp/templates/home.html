@@ -1,79 +1,61 @@
 {% extends 'base.html' %}
-{% block base %}
 {% load static %}
-<div class="card-group">
-
-{% for x in data %}
-<div class="col-md-3 ">
- <div class="card mt-5" >
-    <div class="card-header"><a href="{% url 'profile' x.user.id %}" >{{x.profile.name}}</a></div>
-    <a href="{% url 'show_blog' x.blog_id %}">
-    <img class="card-img-top" src="{{x.image.url}}" alt="Card image cap" width="259" height="180">
-    </a>
-    
-    <div class="card-body bg-white">
-      <h5 class="card-title">{{x.blog_heading | safe |truncatechars:50}}</h5>
-      <p class="card-text">{{x.blog_content | safe |truncatechars:70}}<a href="{% url 'show_blog' x.blog_id %}">Read more</a></p>
-      <p class="card-text"><small class="text-muted">Uploaded_on {{x.uploaded_on}}</small></p>
-      <form method='post' action="{% url 'like' x.blog_id %}" class="like-form" id="{{x.blog_id}}">
-        {% csrf_token %}
-        <button type='submit' class=" border-0 bg-white like-btn{{x.blog_id}}" >
-          {% if request.user not in x.likes.all %}
-          <img src="{% static 'images/light.jpeg' %}" width="25px" height="25px">
-          {% else %}
-          <img src="{% static 'images/red.jpeg' %}" width="25px" height="25px">
-            {% endif %}
-           </button><span class="likes_count">{{x.likes.count}}</span>
-      </form>
+{% block title %}Discover stories · BlogSpace{% endblock %}
+{% block base %}
+<section class="container page-container page-section">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+      <!-- <p class="eyebrow mb-2">A little inspiration for your day</p> -->
+      <h1 class="page-heading mb-2">Discover stories</h1>
+      <p class="page-subtitle mb-0">Ideas, perspectives, and stories from the community.</p>
     </div>
+    <a class="btn btn-primary px-3 py-2 align-self-start align-self-md-auto" href="{% url 'blog_post_view' %}">
+      <i class="bi bi-pencil-square me-2"></i>Share your story
+    </a>
   </div>
-</div>
-{% endfor %}
-</div>
-{% endblock %}
 
-{% block script %}
-<script>
-  $(document).ready(function(){
-    $('.like-form').submit(function(e){
-      e.preventDefault()
-      const post_id = $(this).attr('id')
-      var like_count = $(this).contents()
-      var new_like_count = parseInt(like_count[4].innerText)
-      const liketext = document.getElementsByClassName(`like-btn${post_id}`)
-
-      let newLikeText = liketext[0].innerHTML.trim()
-      const url = $(this).attr('action')
-      $.ajax(
-        {
-          type:'POST',
-          url :url,
-          data:{
-            'csrfmiddlewaretoken':$('input[name=csrfmiddlewaretoken]').val(),
-            'post_id' : post_id,
-
-          },
-          success: function(response){
-            console.log('success')
-            console.log(newLikeText)
-            if (newLikeText === '<img src="/static/images/red.jpeg" width="25px" height="25px">'){
-              console.log('ues')
-              liketext[0].innerHTML='<img src="/static/images/light.jpeg" width="25px" height="25px">'
-              like_count[4].innerText = new_like_count-1
-            }else if(newLikeText === '<img src="/static/images/light.jpeg" width="25px" height="25px">'){
-              liketext[0].innerHTML='<img src="/static/images/red.jpeg" width="25px" height="25px">'
-              like_count[4].innerText = new_like_count+1
-            }
-
-          },
-          error :function(response){
-            console.log('error',response)
-          }
-        }
-      )
-    })
-  }
-  );
-</script>
-
+  {% if data %}
+  <div class="row g-4">
+    {% for x in data %}
+    <div class="col-sm-6 col-lg-4">
+      <article class="card post-card">
+        <a href="{% url 'show_blog' x.blog_id %}" aria-label="Read {{ x.blog_heading }}">
+          <img class="post-cover" src="{{ x.image.url }}" alt="{{ x.blog_heading }}">
+        </a>
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <a class="author-link" href="{% url 'profile' x.user.id %}">
+              <i class="bi bi-person-circle" aria-hidden="true"></i>{{ x.profile.name }}
+            </a>
+            <span class="post-meta">{{ x.uploaded_on|date:"M j, Y" }}</span>
+          </div>
+          <h2 class="card-title h5 mb-2">
+            <a class="text-decoration-none" href="{% url 'show_blog' x.blog_id %}">{{ x.blog_heading|truncatechars:65 }}</a>
+          </h2>
+          <p class="post-excerpt mb-3">{{ x.blog_content|truncatechars:115 }}</p>
+          <div class="mt-auto d-flex justify-content-between align-items-center">
+            <a class="read-link fw-bold small" href="{% url 'show_blog' x.blog_id %}">Read story <i class="bi bi-arrow-up-right ms-1"></i></a>
+            <form method="post" action="{% url 'like' x.blog_id %}" class="like-form" data-like-form>
+              {% csrf_token %}
+              <button type="submit" class="like-btn" aria-label="{% if request.user in x.likes.all %}Unlike{% else %}Like{% endif %} this story" aria-pressed="{% if request.user in x.likes.all %}true{% else %}false{% endif %}">
+                <i class="bi {% if request.user in x.likes.all %}bi-heart-fill{% else %}bi-heart{% endif %}" aria-hidden="true"></i>
+                <span data-like-count>{{ x.likes.count }}</span>
+              </button>
+              <span class="visually-hidden" data-like-error role="status"></span>
+            </form>
+          </div>
+        </div>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state mt-4">
+    <div class="empty-state-icon"><i class="bi bi-journal-plus" aria-hidden="true"></i></div>
+    <h2 class="h4 fw-bold">The first story is yours</h2>
+    <p class="page-subtitle mb-3">Start the conversation by sharing something you care about.</p>
+    <a class="btn btn-primary" href="{% url 'blog_post_view' %}">Write a story</a>
+  </div>
+  {% endif %}
+</section>
 {% endblock %}

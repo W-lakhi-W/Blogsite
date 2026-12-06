@@ -1,0 +1,24 @@
+{% load static %}
+<header class="landing-header">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container page-container">
+      <a class="navbar-brand brand-lockup" href="{% url 'landing_page' %}">
+        <span class="brand-mark"><i class="bi bi-journal-richtext"></i></span>
+        <span>blogspace<span class="brand-period">.</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNavigation" aria-controls="landingNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="landingNavigation">
+        <ul class="navbar-nav ms-lg-5 me-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'landing_page' %}#why-blogspace">Why BlogSpace</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'landing_page' %}#stories">Stories</a></li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 py-3 py-lg-0">
+          <a class="btn btn-quiet btn-sm px-3" href="{% url 'login_view' %}">Sign in</a>
+          <a class="btn btn-primary btn-sm px-3" href="{% url 'sign_up' %}">Join BlogSpace <i class="bi bi-arrow-up-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

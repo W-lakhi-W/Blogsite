@@ -22,12 +22,15 @@ from django.contrib.auth import views as auth_views
 from django.contrib.auth.views import LogoutView
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',views.sign_up_view,name='sign_up'),
+    path('',views.landing_view,name='landing_page'),
+    path('register/',views.sign_up_view,name='sign_up'),
     path('login',views.login_view,name='login_view'),
     path('logout',views.logout_view,name='logout'),
     path('home/',views.home_view,name='home_view'),
     path('profile/<int:id>',views.profile,name='profile'),
     path('upload_blog',views.post_view,name='blog_post_view'),
+    path('blog/<int:id>/edit/', views.edit_blog_view, name='edit_blog'),
+    path('blog/<int:id>/delete/', views.delete_blog_view, name='delete_blog'),
     path('follow/<int:id>',views.follow_view,name='follow'),
     path('like/<int:id>',views.like_view,name='like'),
     path('search',views.search_view,name='search_view'),

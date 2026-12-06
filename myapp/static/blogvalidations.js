@@ -16,15 +16,15 @@ form.addEventListener('submit',(e)=>{
     var blogmsg = []
     if(blogheading.value == '' || blogheading.value == null){
         blogheadmsg.push('**please enter blog heading')
-    }else if(blogheading.length < 10){
-        blogheadmsg.push('**please enter 10 charachter minimum')
+    }else if(blogheading.value.length < 10){
+            blogheadmsg.push('Please enter a title with at least 10 characters.')
     }if(blogpic.value === '' || blogpic.value == null){
         blogpicmsg.push('**please choose image for blog')
     }else if (!allowedExtensions.exec(blogpic.value)) {
         blogpicmsg.push('Invalid file type');
         fileInput.value = '';
-    }if(blog.value.length<500 || blog.value==null){
-        blogmsg.push('**please enter 150 words minimum')
+    }if(blog.value.length<500){
+        blogmsg.push('Please write at least 500 characters.')
     }
 
 

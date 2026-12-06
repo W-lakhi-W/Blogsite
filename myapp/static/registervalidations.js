@@ -5,7 +5,7 @@ const username = document.getElementById('username')
 const email = document.getElementById('email')
 const password1 = document.getElementById('password1')
 const password2 = document.getElementById('password2')
-var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+var mailformat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 
 const first_name_error = document.getElementById('first_name_error')
@@ -24,37 +24,37 @@ form.addEventListener('submit',(e)=>{
     const msg_password1 = []
     const msg_password2 = []
     if(first_name.value === '' || first_name.value == null){
-        msg_first_name.push('**please enter your first name')
+        msg_first_name.push('Please enter your first name.')
     }if(last_name.value === '' || last_name.value == null){
-        msg_last_name.push('**please enter your last name')
+        msg_last_name.push('Please enter your last name.')
     }if(username.value === '' || username.value == null){
-        msg_username.push('**please enter username')
+        msg_username.push('Please enter a username.')
     }else if(username.value.length<6){
-        msg_username.push('**minimum 6 characters required')
+        msg_username.push('Username must be at least 6 characters.')
     }
     if (email.value==='' || email.value == null){
-        msg_email.push('**please enter email address')
+        msg_email.push('Please enter an email address.')
 
     }else if(!email.value.match(mailformat)){
-        msg_email.push("**invalid email address!");
+        msg_email.push('Invalid email address.')
     }if(password1.value === '' || password1.value == null || password2.value === '' || password2.value == null){
         if(password1.value == '' || password1.value == null){
-            msg_password1.push('**please enter password')
+            msg_password1.push('Please enter a password.')
         }if(password2.value === '' || password2.value == null){
-            msg_password2.push('**please enter password')
+            msg_password2.push('Please enter a password.')
         }
         
-    }else if(password1.length<6 || password2.length<6){
-            if(password1.length<6){
-                msg_password1.push('minimum 6 charachter required')
+    }else if(password1.value.length<6 || password2.value.length<6){
+            if(password1.value.length<6){
+                msg_password1.push('Password must be at least 6 characters.')
             }
-            if(password2.length<6){
-                msg_password2.push('minimum 6 charachter required')
+            if(password2.value.length<6){
+                msg_password2.push('Password must be at least 6 characters.')
             }
     }else if (password1.value !== password2.value){
-        msg_password2.push("passwords are not matching")
+        msg_password2.push('Passwords do not match.')
     }
-    if(msg_first_name.length>0){
+    if(msg_first_name.length>0 || msg_last_name.length>0 || msg_username.length>0 || msg_email.length>0 || msg_password1.length>0 || msg_password2.length>0){
         e.preventDefault()
         first_name_error.innerText = msg_first_name
         last_name_error.innerText = msg_last_name

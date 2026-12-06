@@ -1,33 +1,37 @@
 {% extends 'base.html' %}
-
+{% block title %}Search stories · BlogSpace{% endblock %}
 {% block base %}
-{% if search_result %}
-<div>
-    <h2 class="col-4 mr-auto ml-auto text-center">Search_results</h2>
-</div>
-<div class="card-group">
-{% for result in search_result %}
-<div class="col-md-3 ">
-    <div class="card mt-4" >
-       <div class="card-header">{{result.profile.name}}</div>
-       <img class="card-img-top" src="{{result.image.url}}" alt="Card image cap" width="259" height="180">
-       
-       <div class="card-body">
-         <h5 class="card-title">{{result.blog_heading}}</h5>
-         <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-         <p class="card-text"><small class="text-muted">Uploaded_on {{result.uploaded_on}}</small></p>
-       </div>
-     </div>
-   </div>
-   
-    
-
-{% endfor %}
-</div>
-{% else %}
-<div>
-  <h2 class="col-4 mr-auto ml-auto text-center">No result found</h2>
-</div>
-{% endif %}
-
+<section class="container page-container page-section">
+  <p class="eyebrow mb-2">Find something interesting</p>
+  <h1 class="page-heading mb-4">Search results</h1>
+  {% if search_result %}
+  <div class="row g-4">
+    {% for result in search_result %}
+    <div class="col-sm-6 col-lg-4">
+      <article class="card post-card">
+        <a href="{% url 'show_blog' result.blog_id %}" aria-label="Read {{ result.blog_heading }}">
+          <img class="post-cover" src="{{ result.image.url }}" alt="{{ result.blog_heading }}">
+        </a>
+        <div class="card-body">
+          <a class="author-link mb-3" href="{% url 'profile' result.user.id %}"><i class="bi bi-person-circle" aria-hidden="true"></i>{{ result.profile.name }}</a>
+          <h2 class="card-title h5 mt-3"><a href="{% url 'show_blog' result.blog_id %}">{{ result.blog_heading|truncatechars:65 }}</a></h2>
+          <p class="post-excerpt">{{ result.blog_content|truncatechars:115 }}</p>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <span class="post-meta">{{ result.uploaded_on|date:"M j, Y" }}</span>
+            <a class="read-link fw-bold small" href="{% url 'show_blog' result.blog_id %}">Read story <i class="bi bi-arrow-up-right ms-1"></i></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon"><i class="bi bi-search" aria-hidden="true"></i></div>
+    <h2 class="h4 fw-bold">No stories found</h2>
+    <p class="page-subtitle mb-3">Try another title or browse the latest stories.</p>
+    <a class="btn btn-primary" href="{% url 'home_view' %}">Explore stories</a>
+  </div>
+  {% endif %}
+</section>
 {% endblock %}

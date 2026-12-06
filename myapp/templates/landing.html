@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}BlogSpace · Read widely. Write what matters.{% endblock %}
+{% block base %}
+<section class="container page-container landing-hero">
+  <div class="row align-items-center g-4 g-lg-5">
+    <div class="col-lg-6">
+      <!-- <p class="eyebrow mb-3"><span class="live-dot"></span>A home for thoughtful stories</p> -->
+      <h1 class="landing-title">Read widely.<br>Write what <span>matters.</span></h1>
+      <p class="landing-lede mt-4">A welcoming corner of the internet to share your perspective, discover new ideas, and connect through the stories that make us human.</p>
+      <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+        <a class="btn btn-primary btn-lg px-4" href="{% url 'sign_up' %}">Start writing for free <i class="bi bi-arrow-right ms-2"></i></a>
+        <a class="btn btn-quiet btn-lg px-4" href="#stories">Explore the stories</a>
+      </div>
+      <div class="landing-proof mt-4">
+        <span class="proof-avatars" aria-hidden="true"><i class="bi bi-person-fill"></i><i class="bi bi-person-fill"></i><i class="bi bi-person-fill"></i></span>
+        <span><strong>{{ member_count }}</strong> curious minds are already here</span>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="landing-art">
+        <div class="art-orbit art-orbit-one"></div>
+        <div class="art-orbit art-orbit-two"></div>
+        <!-- <div class="art-note art-note-top"><i class="bi bi-stars"></i><span>Ideas worth sharing</span></div> -->
+        <div class="hero-photo-frame">
+          <div class="hero-carousel" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="Images that inspire stories">
+            <div class="hero-carousel-stage">
+              <figure class="hero-slide is-active" data-hero-slide aria-hidden="false">
+                <img src="{% static 'images/HeroSection/pexels-ketut-subiyanto-4881022.jpg' %}" alt="Two travelers exploring a city together" fetchpriority="high">
+                <figcaption class="hero-slide-caption"><span>See a little more of the world</span></figcaption>
+              </figure>
+              <figure class="hero-slide" data-hero-slide aria-hidden="true">
+                <img src="{% static 'images/HeroSection/pexels-olly-3765117.jpg' %}" alt="A woman enjoying a fresh apple">
+                <figcaption class="hero-slide-caption"><span>Find a story in everyday moments</span></figcaption>
+              </figure>
+              <figure class="hero-slide" data-hero-slide aria-hidden="true">
+                <img src="{% static 'images/HeroSection/pexels-ray-lei-2809836-13849110.jpg' %}" alt="A woman practicing yoga outdoors">
+                <figcaption class="hero-slide-caption"><span>Make space for a fresh perspective</span></figcaption>
+              </figure>
+              <figure class="hero-slide" data-hero-slide aria-hidden="true">
+                <img src="{% static 'images/HeroSection/pexels-shvets-production-7562249.jpg' %}" alt="A person exploring a virtual reality experience">
+                <figcaption class="hero-slide-caption"><span>Imagine what comes next</span></figcaption>
+              </figure>
+              <figure class="hero-slide" data-hero-slide aria-hidden="true">
+                <img src="{% static 'images/HeroSection/pexels-thirdman-7652052.jpg' %}" alt="Colleagues connecting around a table">
+                <figcaption class="hero-slide-caption"><span>Great ideas grow together</span></figcaption>
+              </figure>
+              <figure class="hero-slide" data-hero-slide aria-hidden="true">
+                <img src="{% static 'images/HeroSection/pexels-tima-miroshnichenko-6550171 (1).jpg' %}" alt="A writer working on a story at her desk">
+                <figcaption class="hero-slide-caption"><span>Put your thoughts into words</span></figcaption>
+              </figure>
+            </div>
+            <!-- <div class="hero-carousel-controls">
+              <span class="carousel-count" aria-hidden="true"><span data-carousel-index>01</span> / 06</span>
+              <div class="d-flex gap-2">
+                <button class="carousel-control-button" type="button" data-carousel-prev aria-label="Show previous image"><i class="bi bi-arrow-left"></i></button>
+                <button class="carousel-control-button" type="button" data-carousel-next aria-label="Show next image"><i class="bi bi-arrow-right"></i></button>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container page-container landing-stats" aria-label="BlogSpace community">
+  <div class="row g-3">
+    <div class="col-4"><div class="landing-stat"><strong>{{ story_count }}</strong><span>stories shared</span></div></div>
+    <div class="col-4"><div class="landing-stat"><strong>{{ member_count }}</strong><span>voices welcomed</span></div></div>
+    <div class="col-4"><div class="landing-stat"><strong>One</strong><span>community of readers</span></div></div>
+  </div>
+</section>
+
+<section class="container page-container landing-section" id="why-blogspace">
+  <div class="section-intro text-center mx-auto">
+    <p class="eyebrow mb-2">More than a place to post</p>
+    <h2 class="section-title">Good stories make room for everyone.</h2>
+    <p class="page-subtitle">Whether you’re here to read, write, or find your people, there’s a seat for you.</p>
+  </div>
+  <div class="row g-3 g-lg-4 mt-3">
+    <div class="col-md-4">
+      <article class="value-card">
+        <span class="value-icon icon-mint"><i class="bi bi-book-half"></i></span>
+        <h3>Find your next favorite</h3>
+        <p>Explore personal stories, fresh perspectives, and ideas from people with something to say.</p>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="value-card">
+        <span class="value-icon icon-peach"><i class="bi bi-pencil-square"></i></span>
+        <h3>Share your point of view</h3>
+        <p>Turn the thought you can’t stop thinking about into a story someone else needs to read.</p>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="value-card">
+        <span class="value-icon icon-lilac"><i class="bi bi-people"></i></span>
+        <h3>Make meaningful connections</h3>
+        <p>Follow writers who inspire you, join the conversation, and build your own community.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="landing-stories-wrap" id="stories">
+  <div class="container page-container landing-section">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+      <div>
+        <p class="eyebrow mb-2">A little inspiration</p>
+        <h2 class="section-title mb-2">Fresh from the community</h2>
+        <p class="page-subtitle mb-0">Take a peek at what people are sharing on BlogSpace.</p>
+      </div>
+      <a class="text-link fw-bold" href="{% url 'sign_up' %}">Join to explore all stories <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    {% if recent_posts %}
+    <div class="row g-4">
+      {% for post in recent_posts %}
+      <div class="col-sm-6 col-lg-4">
+        <article class="card post-card landing-post-card">
+          <a href="{% url 'sign_up' %}" aria-label="Join to read {{ post.blog_heading }}">
+            <img class="post-cover" src="{{ post.image.url }}" alt="{{ post.blog_heading }}">
+          </a>
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="author-link"><i class="bi bi-person-circle" aria-hidden="true"></i>{{ post.profile.name }}</span>
+              <span class="post-meta">{{ post.uploaded_on|date:"M j, Y" }}</span>
+            </div>
+            <h3 class="card-title h5"><a href="{% url 'sign_up' %}">{{ post.blog_heading|truncatechars:62 }}</a></h3>
+            <p class="post-excerpt">{{ post.blog_content|truncatechars:120 }}</p>
+            <a class="read-link fw-bold small mt-auto" href="{% url 'sign_up' %}">Read this story <i class="bi bi-arrow-up-right ms-1"></i></a>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="stories-empty">
+      <div class="empty-state-icon"><i class="bi bi-chat-heart"></i></div>
+      <h3 class="h5 fw-bold">The community is ready for its next story.</h3>
+      <p class="page-subtitle mb-3">Be one of the first to share something that matters to you.</p>
+      <a class="btn btn-primary" href="{% url 'sign_up' %}">Write the first story</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="container page-container landing-cta-section">
+  <div class="landing-cta">
+    <!-- <div class="cta-spark cta-spark-one"><i class="bi bi-stars"></i></div> -->
+    <!-- <div class="cta-spark cta-spark-two"><i class="bi bi-chat-quote-fill"></i></div> -->
+    <p class="eyebrow mb-2">Your story belongs here</p>
+    <h2 class="section-title">The internet could use your perspective.</h2>
+    <p class="landing-lede mx-auto mb-4">Create a free account and start reading, writing, and connecting today.</p>
+    <a class="btn btn-primary btn-lg px-4" href="{% url 'sign_up' %}">Join BlogSpace <i class="bi bi-arrow-right ms-2"></i></a>
+    <p class="cta-signin mb-0 mt-3">Already a member? <a href="{% url 'login_view' %}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

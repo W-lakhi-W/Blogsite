@@ -1,115 +1,72 @@
 {% extends 'base.html' %}
-
+{% load static %}
+{% block title %}{{ profile.name }} · BlogSpace{% endblock %}
 {% block base %}
-<div class="container mt-5">
-  <div class="row">
-    <div class="col-md-4 mt-3 text-center">
-      <img src="{{profile.profile_pic.url}}" class="rounded-circle" width="130" height="130">
-      {% if request.user.id == profile.id %}
-      <div>
-        <a class="btn btn-success mt-1" href="{% url 'change_photo' %}">Change Photo</a>
+<section class="container page-container page-section">
+  <div class="surface-card profile-card mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-md-auto text-center text-md-start">
+        {% if profile.profile_pic and profile.profile_pic.name != 'user.png' %}
+        <img src="{{ profile.profile_pic.url }}" class="profile-avatar" id="profile-avatar" alt="{{ profile.name }}'s profile photo">
+        {% else %}
+        <img src="{% static 'user.png' %}" class="profile-avatar" id="profile-avatar" alt="{{ profile.name }}'s default profile photo">
+        {% endif %}
+        {% if request.user.id == profile.user.id %}
+        <form method="post" enctype="multipart/form-data" action="{% url 'change_photo' %}" class="mt-3" data-profile-photo-form>
+          {% csrf_token %}
+          <input class="visually-hidden" type="file" name="photo_user" id="profile-photo-input" accept="image/*" required data-image-preview="#profile-avatar">
+          <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+            <button type="button" class="btn btn-quiet btn-sm" data-photo-picker><i class="bi bi-camera me-2" aria-hidden="true"></i>Upload photo</button>
+            <button type="submit" class="btn btn-primary btn-sm" data-photo-submit hidden>Save photo</button>
+          </div>
+        </form>
+        {% endif %}
+      </div>
+      <div class="col">
+        <!-- <p class="eyebrow mb-2">Community member</p> -->
+        <h1 class="page-heading mb-1">{{ profile.name }}</h1>
+        <!-- <p class="page-subtitle mb-0">Sharing thoughts and stories with the community.</p> -->
+      </div>
+      {% if request.user.id != profile.user.id %}
+      <div class="col-md-auto">
+        {% include 'follow_form.html' with follow_profile=profile action_class='flex-column align-items-start' %}
       </div>
       {% endif %}
     </div>
-    <div class="col-md-8">
-      <div class="row mt-4">
-        <div class="col-4 mt-2 text-center">
-          <div>
-            posts
-          </div>
-          <div class="text-center">
-          {{total_posts}}
-          </div>
-        </div>
-        <div class="col-4 text-center">
-          <div >
-            followers
-          </div>
-          <div class="text-center" id='followers-count'>
-            {{profile.followers.count}}
-          </div>
-        </div>
-        <div class="col-4 text-center">
-          <div>
-            following
-          </div>
-          <div class="text-center" id='following-count'>
-          {{profile.following.count}}
-          </div>
-        </div>
-      </div>
-      <div class="row mt-3">
-        <div class="col text-center">
-          <form method="post" action="{% url 'follow' profile.user.id %}" class="follow-form">
-            {% csrf_token %}
-            {% if request.user.id == profile.id %}
-            <span>{{profile.name}}</span>
-            {% else %}
-            <span class="mr-5">{{profile.name}}</span>
-              {% if request.user not in profile.followers.all %}
-              <button type="submit" class="btn  btn-primary btn-sm follow" id='form-text'>follow</button>
-              {% else %}
-              <button type="submit" class="btn btn-light 3 btn-sm follow" id='form-text'>following</button>
-              {% endif %}
-            {% endif %}
-            </form>
-        </div>
-      </div>
+    <div class="row g-3 mt-3">
+      <div class="col-4"><div class="stat-card"><span class="stat-value">{{ total_posts }}</span><span class="stat-label">Stories</span></div></div>
+      <div class="col-4"><div class="stat-card"><span class="stat-value" id="followers-count">{{ profile.followers.count }}</span><span class="stat-label">Followers</span></div></div>
+      <div class="col-4"><div class="stat-card"><span class="stat-value" id="following-count">{{ profile.following.count }}</span><span class="stat-label">Following</span></div></div>
     </div>
   </div>
-  <div class="row mt-5">
-      {% for x in all_posts %}
-      <div class="col-md-4 mb-3 text-center">
-        <a href="{% url 'show_blog' x.blog_id %}"><img src="{{x.image.url}}" alt="Card image cap" width="200" height="250"></a>
-      </div>
-      {% endfor %}
+
+  <div class="d-flex align-items-end justify-content-between mb-3">
+    <div>
+      <!-- <p class="eyebrow mb-1">From the author</p> -->
+      <h2 class="h3 fw-bold mb-0">Stories</h2>
+    </div>
+    {% if request.user.id == profile.user.id %}
+    <a class="btn btn-primary btn-sm" href="{% url 'blog_post_view' %}"><i class="bi bi-plus-lg me-1"></i>New story</a>
+    {% endif %}
   </div>
-</div>
+  {% if all_posts %}
+  <div class="row g-3">
+    {% for x in all_posts %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="profile-grid-link d-block" href="{% url 'show_blog' x.blog_id %}" aria-label="Read {{ x.blog_heading }}">
+        <img src="{{ x.image.url }}" class="profile-grid-image" alt="{{ x.blog_heading }}">
+        <span class="d-block mt-2 fw-bold text-dark small">{{ x.blog_heading|truncatechars:38 }}</span>
+      </a>
+      {% include 'post_actions.html' with post=x %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon"><i class="bi bi-journal" aria-hidden="true"></i></div>
+    <h3 class="h5 fw-bold">No stories yet</h3>
+    <p class="page-subtitle mb-0">When {{ profile.name }} publishes, stories will appear here.</p>
+  </div>
+  {% endif %}
+</section>
 {% endblock %}
-
-{% block script %}
-<script>
-  $(document).ready(function(){
-    $('.follow-form').submit(function(e){
-      e.preventDefault()
-      text = document.getElementById('form-text')
-      total = document.getElementById('followers-count')
-      const url = $(this).attr('action')
-      $.ajax(
-        {
-          type:'POST',
-          url :url,
-          data:{
-            'csrfmiddlewaretoken':$('input[name=csrfmiddlewaretoken]').val(),
-
-          },
-          success: function(response){
-            console.log('success')
-           if(text.innerText === 'follow'){
-              text.innerText='following'
-              text.setAttribute("class","btn btn-light btn-sm follow");
-              total.innerText = parseInt(total.innerText)+1
-           }else if (text.innerText === 'following') {
-            text.setAttribute("class","btn btn-primary btn-sm follow");
-              text.innerText='follow'
-              total.innerText = parseInt(total.innerText)-1
-           }
-
-          },
-          error :function(response){
-            console.log('error',response)
-          }
-        }
-      )
-    })
-  }
-  );
-</script>
-{% endblock %}
-
-
-
-
-
-
-

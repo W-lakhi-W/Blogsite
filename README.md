@@ -19,7 +19,7 @@ BlogSite is a Django-based blogging application where users can register, publis
 - View profile pages and uploaded posts
 - Change profile photo
 - Password reset by email
-- Responsive Bootstrap interface
+- Responsive Bootstrap 5 interface
 - Django admin panel
 
 ## Tech Stack
@@ -30,7 +30,7 @@ BlogSite is a Django-based blogging application where users can register, publis
 - Pillow
 - Gunicorn
 - WhiteNoise
-- HTML, CSS, JavaScript, Bootstrap 4
+- HTML, CSS, JavaScript, Bootstrap 5
 
 ## Project Structure
 
@@ -117,7 +117,8 @@ The Django admin is available at [http://127.0.0.1:8000/admin/](http://127.0.0.1
 
 | Route | Purpose |
 |---|---|
-| `/` | Registration page |
+| `/` | Public landing page |
+| `/register/` | User registration |
 | `/login` | User login |
 | `/logout` | Logout |
 | `/home/` | Blog feed |

@@ -1,34 +1,33 @@
 {% load static %}
-{% block nav %}
-
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand" href="{% url 'home_view' %}">BLOGGER</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-  
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav mr-auto">
-        <li>
-          <div class="nav-item mt-1 mr-3 ml-3">
-            <a href="{% url 'profile' request.user.id %}"><img src="{% static 'user.png' %}" alt="profile photo" width="30" height="30"></a>
-          </div>
-        </li>
-        <li class="nav-item active ml-3 mr-3">
-          <a class="nav-link" href="{% url 'home_view' %}">Home</a>
-        </li>
-        <li class="nav-item mr-3">
-          <a class="btn btn-success mr-2" href={% url 'blog_post_view' %}>CREATE YOUR BLOG</a>
-        </li>
-        
-        <li class="nav-item">
-          <a class="btn btn-danger" href="{% url 'logout' %}">LOGOUT</a>
-        </li>
-      </ul>
-      <form class="form-inline my-2 mr-2 my-lg-0" action="{% url 'search_view' %}" id="search-form">
-        <input class="form-control mr-sm-2" type="search" name="search" id="search-data" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
-      </form>
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container page-container">
+      <a class="navbar-brand brand-lockup" href="{% url 'home_view' %}">
+        <span class="brand-mark"><i class="bi bi-journal-richtext"></i></span>
+        <span>blogspace<span class="brand-period">.</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavigation" aria-controls="siteNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNavigation">
+        <ul class="navbar-nav me-auto ms-lg-4">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home_view' %}"><i class="bi bi-house-door me-1"></i>Discover</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'profile' request.user.id %}"><i class="bi bi-person-circle me-1"></i>My profile</a>
+          </li>
+        </ul>
+        <div class="nav-actions d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 py-3 py-lg-0">
+          <form class="nav-search" action="{% url 'search_view' %}" id="search-form" role="search">
+            <label class="visually-hidden" for="search-data">Search stories</label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" name="search" id="search-data" placeholder="Search stories" aria-label="Search stories" required>
+          </form>
+          <a class="btn btn-primary btn-sm px-3" href="{% url 'blog_post_view' %}"><i class="bi bi-plus-lg me-1"></i>Write a story</a>
+          <a class="btn btn-quiet btn-sm" href="{% url 'logout' %}">Sign out</a>
+        </div>
+      </div>
+    </div>
   </nav>
-
-{% endblock  %}
+</header>

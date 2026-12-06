@@ -1,37 +1,32 @@
 {% extends 'base.html' %}
-
+{% block title %}{% for x in blog %}{{ x.blog_heading }} · BlogSpace{% endfor %}{% endblock %}
 {% block base %}
-<div class="container ">
-    {% for x in blog %}
-    <div class="row text-center">
-        <div class="col">
-    <h1>{{x.blog_heading}}</h1>
+<section class="container page-container page-section">
+  {% for x in blog %}
+  <article class="surface-card p-3 p-md-5">
+    <div class="story-inner mx-auto">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <a class="author-link" href="{% url 'profile' x.user.id %}"><i class="bi bi-person-circle" aria-hidden="true"></i>{{ x.profile.name }}</a>
+        <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+          {% include 'follow_form.html' with follow_profile=x.profile action_class='align-items-center' %}
+          {% include 'post_actions.html' with post=x action_class='mt-0' %}
         </div>
+      </div>
+      <!-- <p class="eyebrow mb-2">A story from the community</p> -->
+      <h1 class="page-heading mb-3">{{ x.blog_heading }}</h1>
+      <p class="post-meta mb-4"><i class="bi bi-calendar3 me-2"></i>{{ x.uploaded_on|date:"F j, Y" }}</p>
+      <img class="story-cover mb-4" src="{{ x.image.url }}" alt="{{ x.blog_heading }}">
+      <div class="story-content">{{ x.blog_content }}</div>
+      <hr class="my-4">
+      <a class="btn btn-quiet" href="{% url 'home_view' %}"><i class="bi bi-arrow-left me-2"></i>Back to stories</a>
     </div>
-       <div class="row text-center">
-        <div class="col">
-            <img src="{{x.image.url}}" alt='img' width="550px" height="400px">
-        </div>
-       </div>
-       <div class="row text-center">
-        <div class="col">
-               <p> {{x.blog_content}}</p>
-        </div>
-       </div>
-            <div class="row">
-                <div class="col-6">
-                    <h4 class="">
-                {{x.user.username}}
-                    </h4>
-                </div>
-                <div class="col-6">
-                    <h4 class="text-right">
-                    {{x.uploaded_on}}
-                    </h4>
-                </div>
-            </div>
-            
-    {% endfor %}
-
-        </div>
+  </article>
+  {% empty %}
+  <div class="empty-state">
+    <div class="empty-state-icon"><i class="bi bi-journal-x" aria-hidden="true"></i></div>
+    <h1 class="h4 fw-bold">Story not found</h1>
+    <a class="btn btn-primary mt-2" href="{% url 'home_view' %}">Back to stories</a>
+  </div>
+  {% endfor %}
+</section>
 {% endblock %}

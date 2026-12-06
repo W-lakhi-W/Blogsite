@@ -67,7 +67,7 @@ Blogsite/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/W-lakhi-W/Blogsite.git
 cd Blogsite
 ```
 

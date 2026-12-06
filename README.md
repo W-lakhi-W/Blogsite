@@ -40,9 +40,7 @@ Blogsite/
 ├── Procfile
 ├── requirements.txt
 ├── runtime.txt
-├── db.sqlite3
-├── media/
-├── staticfiles/
+├── .env.example
 ├── screenshots/
 ├── myapp/
 │   ├── models.py
@@ -122,7 +120,7 @@ The Django admin is available at [http://127.0.0.1:8000/admin/](http://127.0.0.1
 | `/` | Registration page |
 | `/login` | User login |
 | `/logout` | Logout |
-| `/"/"` | Blog feed |
+| `/home/` | Blog feed |
 | `/profile/<id>` | User profile |
 | `/upload_blog` | Create a blog post |
 | `/search?search=<term>` | Search blog posts |

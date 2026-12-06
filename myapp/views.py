@@ -1,4 +1,4 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect,get_object_or_404
 from myapp.models import User,Profile,BlogPost
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth import update_session_auth_hash
@@ -88,12 +88,12 @@ def home_view(request):
 @login_required(login_url='login_view')
 def profile(request,id):
     if request.user.id == id:
-        user_profile = Profile.objects.get(id=request.user.id)
+        user_profile = get_object_or_404(Profile, user=request.user)
         total_posts = BlogPost.objects.filter(user=request.user.id)
         return render(request,'profile.html',{'profile':user_profile,'total_posts':total_posts.count(),'all_posts':total_posts})
 
     else:
-        user_profile = Profile.objects.get(user=id)
+        user_profile = get_object_or_404(Profile, user_id=id)
         total_posts = BlogPost.objects.filter(user=id)
         return render(request,'profile.html',{'profile':user_profile,'total_posts':total_posts.count(),'all_posts':total_posts})
 
@@ -123,7 +123,7 @@ def like_view(request,id):
 @login_required(login_url='login_view')
 def follow_view(request,id):
     if request.user.id == id:
-        redirect('home_view')
+        return redirect('home_view')
     if request.method == 'POST':
         login_profile = Profile.objects.get(user=request.user)
         follow_profile = Profile.objects.get(user=id)
@@ -157,12 +157,11 @@ def post_view(request):
 @cache_control(no_cache=True,must_revalidate=True,no_store=True)
 @login_required(login_url='login_view')
 def search_view(request):
-    try:
-        search_word = request.GET['search']
-        search_result = BlogPost.objects.filter(blog_heading__startswith=search_word)
-        return render(request,'search.html',{'search_result':search_result})
-    except:
+    search_word = request.GET.get('search', '').strip()
+    if not search_word:
         return redirect('home_view')
+    search_result = BlogPost.objects.filter(blog_heading__startswith=search_word)
+    return render(request,'search.html',{'search_result':search_result})
 
 
 @cache_control(no_cache=True,must_revalidate=True,no_store=True)
@@ -185,7 +184,7 @@ def change_photo_view(request):
             print("Exeption in removing old profile pic ", e)
         user_profile.profile_pic = photo
         user_profile.save()
-        return redirect('profile/{}'.format(request.user.id))
+        return redirect('profile', id=request.user.id)
 
     else:
         return render(request,'change_photo.html')

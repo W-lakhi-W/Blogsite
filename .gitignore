@@ -60,6 +60,16 @@ coverage.xml
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+/staticfiles/
+/media/
+media/
+staticfiles/
+
+# Local development and IDE files
+.DS_Store
+.idea/
+.vscode/
+*.iml
 
 # Flask stuff:
 instance/
